@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PAL - Menú del Usuario</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#4A90E2",
+        "background-light": "#F8F9FA",
+        "background-dark": "#1a1c1e",
+        "card-light": "#FFFFFF",
+        "card-dark": "#242629",
+        "accent-green": "#7ED3B2",
+        "accent-coral": "#F9A19A",
+        "accent-yellow": "#FDEEBE",
+      },
+      fontFamily: {
+        display: ["Lexend", "sans-serif"],
+      },
+      borderRadius: {
+        DEFAULT: "1rem",
+        lg: "1.5rem",
+        full: "9999px",
+      },
+    },
+  },
+};
+</script>
+</head>
+
+<body class="bg-background-light font-display text-gray-800 relative overflow-x-hidden">
+<!-- FONDOS SUAVES -->
+<div class="absolute top-0 left-0 w-96 h-96 bg-accent-yellow/40 rounded-full blur-3xl -z-10"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-accent-green/40 rounded-full blur-3xl -z-10"></div>
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="min-h-screen flex flex-col">
+
+  <!-- CABECERA -->
+  <header class="flex items-center justify-between bg-primary text-white px-8 py-4 shadow-lg">
+    <div class="flex items-center gap-3">
+      <img src="../IMG/LOGIN.png" alt="Logo PAL" class="h-12 w-12 object-contain rounded-full bg-white/70 p-1">
+      <h1 class="text-2xl font-bold tracking-tight">PAL — Plataforma de Aprendizaje Lector</h1>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined">person</span>
+        <p class="font-semibold">Bienvenido</p>
+      </div>
+      <a href="../HTML/Login.html" class="flex items-center gap-1 bg-white/20 rounded-full px-4 py-2 text-sm font-medium hover:bg-white/30 transition">
+        <span class="material-symbols-outlined text-sm">logout</span>Salir
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="flex-1 p-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold mb-6 text-center text-primary">🌟 Actividades Interactivas</h2>
+      <p class="text-center text-gray-600 mb-8">Selecciona una actividad para continuar tu práctica. ¡Aprender puede ser divertido! 📚</p>
+
+      <!-- 🔍 Buscador y filtro -->
+      <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
+        <input id="buscar" type="text" placeholder="Buscar actividad..." class="w-full sm:w-1/2 rounded-full border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-primary focus:outline-none" />
+        <select id="filtro" class="w-full sm:w-1/3 rounded-full border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-primary focus:outline-none">
+          <option value="">Todas las categorías</option>
+          <option value="Lectura y comprensión">Lectura y comprensión</option>
+          <option value="Vinculación visual">Vinculación visual</option>
+          <option value="Ortografía y escritura">Ortografía y escritura</option>
+          <option value="Memoria y asociación">Memoria y asociación</option>
+          <option value="Audición y discriminación">Audición y discriminación</option>
+          <option value="Narrativa">Narrativa</option>
+        </select>
+      </div>
+
+      <!-- 🔹 Lista de actividades -->
+      <div id="contenedorActividades" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- 📄 Paginación -->
+      <div id="paginacion" class="flex justify-center items-center gap-2 mt-10"></div>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-primary text-white text-center py-4 mt-8">
+    <p class="text-sm">2025 PAL - Plataforma de Aprendizaje Lector.</p>
+  </footer>
+</div>
+
+<script>
+const actividades = [
+  { titulo: "Asociación Palabra - Imagen", desc: "Asocia la palabra con la imagen correcta.", tipo: "Vinculación visual", ruta: "../HTML/Actividades/asociacion-palabra-imagen.html" },
+  { titulo: "Completa la Palabra", desc: "Escribe las letras que faltan para completar la palabra.", tipo: "Ortografía y escritura", ruta: "../HTML/Actividades/completa-palabra.html" },
+  { titulo: "Comprensión Lectora Avanzada", desc: "Lee un texto y responde preguntas de comprensión.", tipo: "Lectura y comprensión", ruta: "../HTML/Actividades/comprension-lectora-avanzada.html" },
+  { titulo: "Comprensión Lectora Breve", desc: "Ejercicio corto de comprensión lectora.", tipo: "Lectura y comprensión", ruta: "../HTML/Actividades/comprension-lectora-breve.html" },
+  { titulo: "Comprensión Lectora Extendida", desc: "Analiza un texto más largo y responde preguntas.", tipo: "Lectura y comprensión", ruta: "../HTML/Actividades/comprension-lectora-extendida.html" },
+  { titulo: "Comprensión Narrativa", desc: "Lee una narración y contesta preguntas sobre la historia.", tipo: "Narrativa", ruta: "../HTML/Actividades/comprension-narrativa.html" },
+  { titulo: "Construye tu Historia", desc: "Selecciona las partes para formar una historia coherente.", tipo: "Narrativa", ruta: "../HTML/Actividades/construye-tu-historia.html" },
+  { titulo: "Elige la Frase que Tiene Sentido", desc: "Selecciona la oración que tiene sentido.", tipo: "Lectura y comprensión", ruta: "../HTML/Actividades/elige-frase-sentido.html" },
+  { titulo: "Encuentra la Palabra", desc: "Busca las palabras escondidas en la sopa de letras.", tipo: "Vinculación visual", ruta: "../HTML/Actividades/encuentra-palabra.html" },
+  { titulo: "Escritura Guiada", desc: "Escribe correctamente las palabras según el ejemplo.", tipo: "Ortografía y escritura", ruta: "../HTML/Actividades/escritura-guiada.html" },
+  { titulo: "Escucha y Elige", desc: "Escucha la palabra y selecciona la opción correcta.", tipo: "Audición y discriminación", ruta: "../HTML/Actividades/escucha-y-elije.html" },
+  { titulo: "Identificación de Sílabas", desc: "Escucha y elige la sílaba correcta.", tipo: "Audición y discriminación", ruta: "../HTML/Actividades/identificacion-silabas.html" },
+  { titulo: "Lectura con Sílabas y Palabras", desc: "Lee palabras formadas por sílabas de colores.", tipo: "Lectura y comprensión", ruta: "../HTML/Actividades/lectura-silabas-palabras.html" },
+  { titulo: "Memorama de Palabras e Imágenes", desc: "Asocia imágenes con sus palabras correctas.", tipo: "Memoria y asociación", ruta: "../HTML/Actividades/memorama-palabras-imagenes.html" },
+  { titulo: "Ordenamiento Narrativo", desc: "Ordena las partes de una historia.", tipo: "Narrativa", ruta: "../HTML/Actividades/ordenamiento-narrativo.html" },
+  { titulo: "Palabras Mágicas", desc: "Selecciona palabras positivas y amables.", tipo: "Lectura y comprensión", ruta: "../HTML/Actividades/palabras-magicas.html" }
+];
+
+let paginaActual = 1;
+const actividadesPorPagina = 6;
+
+// Simulación de registro de inicio de actividad (para futura BD)
+function registrarActividad(titulo) {
+  console.log(`Actividad iniciada: ${titulo}`);
+  localStorage.setItem("ultimaActividad", titulo);
+}
+
+function mostrarActividades() {
+  const contenedor = document.getElementById("contenedorActividades");
+  const buscar = document.getElementById("buscar").value.toLowerCase();
+  const filtro = document.getElementById("filtro").value;
+
+  const filtradas = actividades.filter(a =>
+    a.titulo.toLowerCase().includes(buscar) &&
+    (filtro === "" || a.tipo === filtro)
+  );
+
+  const inicio = (paginaActual - 1) * actividadesPorPagina;
+  const pagina = filtradas.slice(inicio, inicio + actividadesPorPagina);
+
+  contenedor.innerHTML = pagina.map(a => `
+    <div class="p-6 bg-card-light border border-gray-200 rounded-xl shadow-md hover:shadow-lg transition flex flex-col justify-between">
+      <div>
+        <h3 class="text-xl font-semibold text-primary mb-2">${a.titulo}</h3>
+        <p class="text-sm text-gray-600 mb-4">${a.desc}</p>
+        <p class="text-xs text-gray-500 mb-2">Tipo: ${a.tipo}</p>
+      </div>
+      <a href="${a.ruta}" onclick="registrarActividad('${a.titulo}')" class="mt-auto bg-primary text-white py-2 rounded-full text-center font-semibold hover:bg-primary/80">Iniciar</a>
+    </div>
+  `).join("");
+
+  generarPaginacion(filtradas.length);
+}
+
+function generarPaginacion(total) {
+  const totalPaginas = Math.ceil(total / actividadesPorPagina);
+  const pagDiv = document.getElementById("paginacion");
+  pagDiv.innerHTML = "";
+
+  for (let i = 1; i <= totalPaginas; i++) {
+    pagDiv.innerHTML += `
+      <button onclick="cambiarPagina(${i})"
+        class="px-4 py-2 rounded-full ${i === paginaActual ? 'bg-primary text-white' : 'bg-gray-200 text-gray-700 hover:bg-primary/30'}">
+        ${i}
+      </button>`;
+  }
+}
+
+function cambiarPagina(num) {
+  paginaActual = num;
+  mostrarActividades();
+}
+
+document.getElementById("buscar").addEventListener("input", () => {
+  paginaActual = 1;
+  mostrarActividades();
+});
+document.getElementById("filtro").addEventListener("change", () => {
+  paginaActual = 1;
+  mostrarActividades();
+});
+
+mostrarActividades();
+</script>
+
+</body>
+</html>
+

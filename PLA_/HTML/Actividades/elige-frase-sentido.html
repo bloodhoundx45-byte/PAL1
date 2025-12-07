@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Elige la Frase Correcta</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Lexend',sans-serif;background:#FFF8F0;text-align:center;padding:20px;color:#333;}
+h1{color:#7A5CFA;}
+.container{background:#FCE7D9;border-radius:15px;padding:25px;max-width:850px;margin:auto;}
+.option{background:#FFF;border:3px solid #B19CD9;border-radius:10px;padding:10px;margin:10px;cursor:pointer;}
+.option:hover{border-color:#7A5CFA;background:#F4E8FF;}
+.correct{background:#B5EAD7;}
+.incorrect{background:#FFB7B2;}
+</style>
+</head>
+<body>
+<h1>📝 Elige la Frase que Tiene Sentido</h1>
+<div class="container" id="c"></div>
+<p id="r"></p>
+<script>
+const frases=[
+ {img:"🚲",op:["El niño pedalea en su bicicleta.","El niño duerme dentro de la bicicleta."],c:0},
+ {img:"🐸",op:["La rana salta sobre la hoja.","La rana come una bicicleta."],c:0},
+ {img:"🍎",op:["La niña come una manzana roja.","La niña pinta la manzana con café."],c:0}
+];
+const cont=document.getElementById('c');
+frases.forEach((f,i)=>{
+  const div=document.createElement('div');
+  div.innerHTML=`<h2>${f.img}</h2>${f.op.map((o,j)=>`<div class='option' onclick='sel(${i},${j},this)'>${o}</div>`).join('')}`;
+  cont.appendChild(div);
+});
+let res=[];
+function sel(i,j,el){
+  if(res[i]!=null)return;
+  res[i]=j;
+  el.style.borderColor=j===frases[i].c?"#66BB6A":"#E57373";
+  el.classList.add(j===frases[i].c?"correct":"incorrect");
+  if(res.filter(x=>x!=null).length===frases.length){
+    const a=res.filter((x,i)=>x===frases[i].c).length;
+    document.getElementById('r').textContent=`✅ Aciertos: ${a}/${frases.length}`;
+  }
+}
+</script>
+</body>
+</html>

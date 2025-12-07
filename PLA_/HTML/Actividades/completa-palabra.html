@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Completa la Palabra</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Lexend',sans-serif;background:#FFF8F0;text-align:center;padding:20px;color:#333;}
+h1{color:#7A5CFA;}
+.container{background:#FCE7D9;border-radius:15px;padding:25px;max-width:750px;margin:20px auto;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.word{font-size:1.8em;margin:15px;}
+input{font-size:1.2em;padding:8px;border-radius:8px;border:2px solid #B19CD9;text-align:center;width:80px;}
+button{background:#7A5CFA;color:#fff;padding:10px 20px;border:none;border-radius:10px;cursor:pointer;margin-top:15px;}
+.feedback{font-size:1.2em;margin-top:15px;}
+.star{position:absolute;font-size:2em;color:#FFD700;opacity:0;animation:fly 1.5s ease-out forwards;}
+@keyframes fly{0%{opacity:1;}100%{transform:translateY(-150px);opacity:0;}}
+</style>
+</head>
+<body>
+<h1>🧩 Completa la Palabra</h1>
+<div class="container" id="ex"></div>
+<button onclick="evaluar()">Calificar</button>
+<p id="resultado"></p>
+<audio id="ok" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_307295b05e.mp3?filename=success-1-6297.mp3"></audio>
+<script>
+const palabras=[{p:"PE_A",r:"Z"},{p:"RA_O",r:"T"},{p:"CA_A",r:"R"},{p:"PA_EL",r:"P"}];
+const ex=document.getElementById('ex');
+palabras.forEach((e,i)=>{
+  ex.innerHTML+=`<p>${i+1}. ${e.p.replace('_',"<input id='r"+i+"'>")} <button onclick="leer('${e.p.replace('_', e.r)}')">🔊 Escuchar</button></p>`;
+});
+function leer(t){const s=new SpeechSynthesisUtterance(t);s.lang='es-ES';speechSynthesis.speak(s);}
+function evaluar(){
+  let a=0;
+  palabras.forEach((e,i)=>{if(document.getElementById('r'+i).value.toUpperCase()===e.r)a++;});
+  const t=palabras.length;const c=Math.round((a/t)*10);
+  document.getElementById('resultado').innerHTML=`✅ Aciertos: ${a}/${t} | Calificación: ${c}/10`;
+  if(c>=8){document.getElementById('ok').play();lanzar();}
+}
+function lanzar(){for(let i=0;i<3;i++){const s=document.createElement('div');s.className='star';s.innerHTML='⭐';document.body.appendChild(s);s.style.left=Math.random()*innerWidth+'px';s.style.top=innerHeight-100+'px';setTimeout(()=>s.remove(),1500);}}
+</script>
+</body>
+</html>
+

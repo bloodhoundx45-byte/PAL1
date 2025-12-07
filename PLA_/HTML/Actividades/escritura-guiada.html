@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio de Escritura Guiada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      background-color: #FFF8F0;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #7A5CFA;
+    }
+    .exercise-container {
+      background-color: #FCE7D9;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 850px;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .word {
+      font-size: 1.5em;
+      margin: 10px 0;
+    }
+    input {
+      font-size: 1.1em;
+      padding: 8px;
+      border-radius: 6px;
+      border: 2px solid #B19CD9;
+    }
+    input:focus {
+      border-color: #7A5CFA;
+    }
+    button {
+      background-color: #7A5CFA;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #6545E5;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 1.2em;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-size: 1.1em;
+      color: #444;
+    }
+    .star {
+      position: absolute;
+      font-size: 2em;
+      color: #FFD700;
+      opacity: 0;
+      animation: starFly 1.5s ease-out forwards;
+    }
+    @keyframes starFly {
+      0% {
+        transform: scale(0.5) translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.2) translateY(-150px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>✏️ Ejercicio de Escritura Guiada</h1>
+
+  <div class="exercise-container" id="container"></div>
+
+  <button onclick="evaluar()">Calificar</button>
+
+  <div class="result" id="result"></div>
+  <div class="feedback" id="feedback"></div>
+
+  <audio id="success-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_307295b05e.mp3?filename=success-1-6297.mp3"></audio>
+
+  <script>
+    const palabras = ["sol", "casa", "luna", "flor", "gato"];
+    const contenedor = document.getElementById("container");
+
+    // Generar los ejercicios dinámicamente
+    palabras.forEach((p, i) => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <p class="word">${i + 1}. Escribe la palabra: <b>${p}</b></p>
+        <button onclick="leer('${p}')">🔊 Escuchar</button><br>
+        <input id="r${i}" type="text" placeholder="Escribe aquí">
+      `;
+      contenedor.appendChild(div);
+    });
+
+    // Función para leer palabra
+    function leer(texto) {
+      const speech = new SpeechSynthesisUtterance(texto);
+      speech.lang = "es-ES";
+      speech.rate = 0.9;
+      speech.pitch = 1.1;
+      window.speechSynthesis.speak(speech);
+    }
+
+    // Evaluar respuestas
+    function evaluar() {
+      let aciertos = 0;
+      palabras.forEach((palabra, i) => {
+        const respuesta = document.getElementById("r" + i).value.trim().toLowerCase();
+        if (respuesta === palabra) aciertos++;
+      });
+
+      const total = palabras.length;
+      const calificacion = Math.round((aciertos / total) * 10);
+
+      document.getElementById("result").innerHTML = `
+        ✅ Aciertos: ${aciertos}/${total}<br>📊 Calificación: ${calificacion}/10
+      `;
+
+      let mensaje =
+        calificacion === 10
+          ? "¡Excelente trabajo! 🌟"
+          : calificacion >= 7
+          ? "¡Muy bien! Sigue así 💪"
+          : "¡Sigue practicando! 💫";
+
+      document.getElementById("feedback").innerHTML = mensaje;
+
+      if (calificacion >= 8) {
+        document.getElementById("success-sound").play();
+        lanzarEstrellas();
+      }
+    }
+
+    // Animación de estrellas
+    function lanzarEstrellas() {
+      for (let i = 0; i < 3; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.innerHTML = "⭐";
+        document.body.appendChild(star);
+        star.style.left = `${Math.random() * window.innerWidth}px`;
+        star.style.top = `${window.innerHeight - 100}px`;
+        setTimeout(() => star.remove(), 1500);
+      }
+    }
+  </script>
+</body>
+</html>

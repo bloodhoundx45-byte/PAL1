@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PAL - Gestión de Usuarios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 font-[Lexend] text-gray-800">
+
+<div class="p-10">
+  <h1 class="text-3xl font-bold mb-4 text-blue-600">👩‍🏫 Gestión de Usuarios</h1>
+  <input id="buscar" placeholder="Buscar usuario..." class="border rounded-full px-4 py-2 mb-4 w-80 focus:ring-2 focus:ring-blue-400 outline-none">
+  
+  <table class="min-w-full border-collapse bg-white shadow-md rounded-lg overflow-hidden">
+    <thead class="bg-blue-100 text-blue-700">
+      <tr>
+        <th class="p-3 text-left">Nombre</th>
+        <th class="p-3 text-left">Edad</th>
+        <th class="p-3 text-left">Progreso</th>
+        <th class="p-3 text-left">Estado</th>
+      </tr>
+    </thead>
+    <tbody id="tablaUsuarios" class="divide-y divide-gray-200"></tbody>
+  </table>
+</div>
+
+<script src="../JS/data.js"></script>
+<script>
+  const tbody = document.getElementById('tablaUsuarios');
+  const input = document.getElementById('buscar');
+
+  function renderUsuarios(lista) {
+    tbody.innerHTML = "";
+    lista.forEach(u => {
+      tbody.innerHTML += `
+        <tr class="hover:bg-gray-100 transition">
+          <td class="p-3">${u.nombre}</td>
+          <td class="p-3">${u.edad}</td>
+          <td class="p-3">${PAL_DATA.progresoUsuario(u.id)}%</td>
+          <td class="p-3 ${u.estado === 'Activo' ? 'text-green-600' : 'text-yellow-600'}">${u.estado}</td>
+        </tr>
+      `;
+    });
+  }
+
+  renderUsuarios(PAL_DATA.usuarios);
+  input.addEventListener('input', e => renderUsuarios(PAL_DATA.buscarUsuario(e.target.value)));
+</script>
+</body>
+</html>

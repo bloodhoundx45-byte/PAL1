@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprensión Lectora Extendida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      background: #FFF8F0;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #7A5CFA;
+    }
+    .text-box {
+      background: #FCE7D9;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 900px;
+      margin: 20px auto;
+      text-align: justify;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .question {
+      margin: 20px auto;
+      text-align: left;
+      max-width: 750px;
+      background: #FFF;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    button {
+      background: #7A5CFA;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 1em;
+    }
+    button:hover {
+      background: #6545E5;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #444;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📚 Comprensión Lectora Extendida</h1>
+
+  <div class="text-box">
+    <p>
+      Laura vivía en un pequeño pueblo rodeado de montañas. Cada mañana ayudaba a su madre a preparar pan para venderlo en la plaza. Le gustaba ver cómo la masa se convertía en pan dorado y crujiente. Un día decidió crear su propia receta agregando miel y nueces. La gente del pueblo amó su nuevo pan, y desde entonces todos la conocían como “Laura la panadera”.
+    </p>
+  </div>
+
+  <div class="question">
+    <p><b>1.</b> ¿Dónde vivía Laura?</p>
+    <label><input type="radio" name="q1" value="a"> En una ciudad grande</label><br>
+    <label><input type="radio" name="q1" value="b"> En un pueblo rodeado de montañas</label><br>
+    <label><input type="radio" name="q1" value="c"> En la playa</label>
+  </div>
+
+  <div class="question">
+    <p><b>2.</b> ¿Qué hacía Laura cada mañana?</p>
+    <label><input type="radio" name="q2" value="a"> Iba a la escuela</label><br>
+    <label><input type="radio" name="q2" value="b"> Preparaba pan con su madre</label><br>
+    <label><input type="radio" name="q2" value="c"> Jugaba con sus amigos</label>
+  </div>
+
+  <div class="question">
+    <p><b>3.</b> ¿Por qué todos conocían a Laura como “la panadera”?</p>
+    <label><input type="radio" name="q3" value="a"> Porque vendía pan en la plaza</label><br>
+    <label><input type="radio" name="q3" value="b"> Porque inventó una receta que gustó a todos</label><br>
+    <label><input type="radio" name="q3" value="c"> Porque ayudaba a su abuela</label>
+  </div>
+
+  <button onclick="evaluar()">Calificar</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function evaluar() {
+      let aciertos = 0;
+
+      if (document.querySelector('input[name="q1"]:checked')?.value === "b") aciertos++;
+      if (document.querySelector('input[name="q2"]:checked')?.value === "b") aciertos++;
+      if (document.querySelector('input[name="q3"]:checked')?.value === "b") aciertos++;
+
+      const total = 3;
+      const nota = Math.round((aciertos / total) * 10);
+
+      let mensaje =
+        nota === 10
+          ? "¡Excelente comprensión! 🌟"
+          : "Sigue practicando, ¡lo haces muy bien! 📚";
+
+      document.getElementById("resultado").innerHTML = `
+        ✅ Aciertos: ${aciertos}/${total} | 📊 Calificación: ${nota}/10<br>${mensaje}
+      `;
+    }
+  </script>
+</body>
+</html>

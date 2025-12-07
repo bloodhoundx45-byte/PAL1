@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lectura con Sílabas en Palabras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      background: #FFF8F0;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #7A5CFA;
+    }
+    .word-container {
+      background: #FCE7D9;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 700px;
+      margin: 20px auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .word {
+      font-size: 1.8em;
+      margin: 20px 0;
+    }
+    .syllable {
+      padding: 4px 8px;
+      border-radius: 5px;
+      margin: 2px;
+      display: inline-block;
+      font-weight: bold;
+    }
+    button {
+      background-color: #7A5CFA;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #6545E5;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🔤 Lectura con Sílabas</h1>
+
+  <div class="word-container" id="words"></div>
+
+  <script>
+    // Palabras separadas por sílabas con colores para cada una
+    const palabras = [
+      { texto: ["CA", "SA"], colores: ["#FFB5E8", "#B5EAD7"] },
+      { texto: ["SO", "LA"], colores: ["#FFDAC1", "#C7CEEA"] },
+      { texto: ["LU", "NA"], colores: ["#E2F0CB", "#FFB7B2"] },
+      { texto: ["PA", "TO"], colores: ["#FFB5E8", "#C7CEEA"] }
+    ];
+
+    const contenedor = document.getElementById("words");
+
+    // Crear cada palabra con sus sílabas coloreadas
+    palabras.forEach((p) => {
+      const div = document.createElement("div");
+      div.classList.add("word");
+
+      // Mostrar sílabas con colores diferentes
+      div.innerHTML = p.texto
+        .map(
+          (s, j) =>
+            `<span class="syllable" style="background-color:${p.colores[j]}">${s}</span>`
+        )
+        .join("");
+
+      // Botón de lectura en voz alta
+      const boton = document.createElement("button");
+      boton.textContent = "🔊 Escuchar palabra";
+      boton.onclick = () => leer(p.texto.join(""));
+
+      // Añadir al contenedor
+      div.appendChild(document.createElement("br"));
+      div.appendChild(boton);
+      contenedor.appendChild(div);
+    });
+
+    // Función para lectura con voz sintetizada
+    function leer(texto) {
+      const voz = new SpeechSynthesisUtterance(texto);
+      voz.lang = "es-ES";
+      voz.rate = 0.9;
+      speechSynthesis.speak(voz);
+    }
+  </script>
+</body>
+</html>

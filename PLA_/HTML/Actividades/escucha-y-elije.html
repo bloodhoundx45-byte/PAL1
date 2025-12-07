@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Escucha y elige la palabra correcta</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Lexend', sans-serif;
+    background-color: #FFF8F0;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 { color: #7A5CFA; margin-bottom: 10px; }
+  .container {
+    background-color: #FCE7D9;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 850px;
+    margin: 20px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .question {
+    margin-bottom: 25px;
+  }
+  button {
+    background-color: #7A5CFA;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 5px;
+  }
+  button:hover { background-color: #6545E5; }
+  .option {
+    background-color: #FFF;
+    border: 3px solid #B19CD9;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px;
+    display: inline-block;
+    cursor: pointer;
+    width: 150px;
+  }
+  .option:hover {
+    background-color: #F4E8FF;
+    border-color: #7A5CFA;
+  }
+  .selected {
+    background-color: #E8EAF6;
+    border-color: #7A5CFA;
+    box-shadow: 0 0 8px #C3B1E1;
+  }
+  #resultado {
+    margin-top: 20px;
+    font-size: 1.2em;
+  }
+  #feedback {
+    font-size: 1.1em;
+    margin-top: 10px;
+  }
+  .star {
+    position: absolute;
+    font-size: 2em;
+    color: #FFD700;
+    opacity: 0;
+    animation: starFly 1.5s ease-out forwards;
+  }
+  @keyframes starFly {
+    0% { transform: scale(0.5) translateY(0); opacity: 1; }
+    100% { transform: scale(1.2) translateY(-150px); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+<h1>🎧 Escucha y elige la palabra correcta</h1>
+<p>Haz clic en el botón de altavoz 🔊 para escuchar la palabra y selecciona la opción correcta.</p>
+
+<div class="container" id="contenedor"></div>
+
+<button onclick="calificar()">Calificar</button>
+<p id="resultado"></p>
+<p id="feedback"></p>
+
+<audio id="success-sound" 
+src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_307295b05e.mp3?filename=success-1-6297.mp3">
+</audio>
+
+<script>
+const ejercicios = [
+  { palabra: "casa", opciones: ["caso", "casa", "masa"], correcta: 1 },
+  { palabra: "sol", opciones: ["sal", "sol", "sel"], correcta: 1 },
+  { palabra: "gato", opciones: ["pato", "gato", "dato"], correcta: 1 },
+  { palabra: "flor", opciones: ["flor", "flan", "plan"], correcta: 0 },
+  { palabra: "mesa", opciones: ["misa", "masa", "mesa"], correcta: 2 }
+];
+
+const contenedor = document.getElementById("contenedor");
+let respuestas = Array(ejercicios.length).fill(null);
+
+ejercicios.forEach((ej, i) => {
+  const div = document.createElement("div");
+  div.classList.add("question");
+  div.innerHTML = `
+    <h3>${i + 1}. Palabra:</h3>
+    <button onclick="leer('${ej.palabra}')">🔊 Escuchar</button>
+    <div>
+      ${ej.opciones.map((op, j) =>
+        `<div class="option" onclick="seleccionar(${i}, ${j}, this)">${op}</div>`
+      ).join("")}
+    </div>
+  `;
+  contenedor.appendChild(div);
+});
+
+function leer(texto) {
+  const voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = "es-ES";
+  voz.rate = 0.9;
+  voz.pitch = 1;
+  speechSynthesis.speak(voz);
+}
+
+function seleccionar(i, j, el) {
+  const opciones = el.parentNode.querySelectorAll(".option");
+  opciones.forEach(op => op.classList.remove("selected"));
+  el.classList.add("selected");
+  respuestas[i] = j;
+}
+
+function calificar() {
+  let aciertos = 0;
+  ejercicios.forEach((ej, i) => {
+    if (respuestas[i] === ej.correcta) aciertos++;
+  });
+  const total = ejercicios.length;
+  const nota = Math.round((aciertos / total) * 10);
+  document.getElementById("resultado").innerHTML =
+    `✅ Aciertos: ${aciertos}/${total} | Calificación: ${nota}/10`;
+  
+  let mensaje = nota === 10 ? "¡Excelente! 🌟 Escuchas y lees muy bien." :
+                nota >= 7 ? "¡Muy bien! 💪 Sigue practicando." :
+                "Sigue intentándolo 💫 Estás mejorando.";
+  document.getElementById("feedback").innerHTML = mensaje;
+
+  if (nota >= 8) {
+    document.getElementById("success-sound").play();
+    lanzarEstrellas();
+  }
+}
+
+function lanzarEstrellas() {
+  for (let i = 0; i < 3; i++) {
+    const star = document.createElement("div");
+    star.classList.add("star");
+    star.innerHTML = "⭐";
+    document.body.appendChild(star);
+    star.style.left = `${Math.random() * window.innerWidth}px`;
+    star.style.top = `${window.innerHeight - 100}px`;
+    setTimeout(() => star.remove(), 1500);
+  }
+}
+</script>
+</body>
+</html>

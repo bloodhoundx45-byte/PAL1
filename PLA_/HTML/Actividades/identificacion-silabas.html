@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identificación de Sílabas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      background: #FFF8F0;
+      text-align: center;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      color: #7A5CFA;
+    }
+    .exercise-container {
+      background: #FCE7D9;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 850px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .syllable-card {
+      display: inline-block;
+      margin: 10px;
+      padding: 20px;
+      border: 3px solid #B19CD9;
+      border-radius: 10px;
+      font-size: 1.5em;
+      cursor: pointer;
+      background: white;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .syllable-card:hover {
+      border-color: #7A5CFA;
+      transform: scale(1.05);
+    }
+    .selected {
+      border-color: #7A5CFA;
+      background: #E8EAF6;
+      box-shadow: 0 0 10px #C3B1E1;
+    }
+    button {
+      background: #7A5CFA;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #6545E5;
+    }
+    #resultado {
+      font-size: 1.2em;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🔊 Identificación de Sílabas</h1>
+
+  <div class="exercise-container" id="container"></div>
+
+  <button onclick="evaluar()">Calificar</button>
+  <div id="resultado"></div>
+
+  <script>
+    // Datos del ejercicio
+    const silabas = [
+      { s: "BA", opciones: ["BA", "DA", "PA", "CA"], correcta: 0 },
+      { s: "BE", opciones: ["BI", "BO", "BE", "BU"], correcta: 2 },
+      { s: "BO", opciones: ["BU", "BO", "BE", "BA"], correcta: 1 }
+    ];
+
+    const contenedor = document.getElementById("container");
+    let respuestas = Array(silabas.length).fill(null);
+
+    // Generar los ejercicios dinámicamente
+    silabas.forEach((ej, i) => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <p>${i + 1}. Escucha la sílaba <b>${ej.s}</b></p>
+        <button onclick="leer('${ej.s}')">🔊 Escuchar</button><br><br>
+        ${ej.opciones
+          .map(
+            (s, j) =>
+              `<div class="syllable-card" onclick="seleccionar(${i}, ${j}, this)">${s}</div>`
+          )
+          .join("")}
+      `;
+      contenedor.appendChild(div);
+    });
+
+    // Función para seleccionar una respuesta
+    function seleccionar(indice, opcion, elemento) {
+      const grupo = elemento.parentNode.querySelectorAll(".syllable-card");
+      grupo.forEach((c) => c.classList.remove("selected"));
+      elemento.classList.add("selected");
+      respuestas[indice] = opcion;
+    }
+
+    // Función de lectura en voz alta
+    function leer(texto) {
+      const voz = new SpeechSynthesisUtterance(texto);
+      voz.lang = "es-ES";
+      voz.rate = 0.8;
+      speechSynthesis.speak(voz);
+    }
+
+    // Evaluar resultados
+    function evaluar() {
+      let aciertos = 0;
+      silabas.forEach((ej, i) => {
+        if (respuestas[i] === ej.correcta) aciertos++;
+      });
+
+      const total = silabas.length;
+      const nota = Math.round((aciertos / total) * 10);
+
+      document.getElementById("resultado").innerHTML = `
+        ✅ Aciertos: ${aciertos}/${total} | 📊 Calificación: ${nota}/10
+      `;
+    }
+  </script>
+</body>
+</html>

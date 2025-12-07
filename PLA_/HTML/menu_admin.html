@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PAL - Panel del Terapeuta</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#4A90E2",
+        "background-light": "#F8F9FA",
+        "background-dark": "#1a1c1e",
+        "text-light": "#333333",
+        "text-dark": "#e3e3e3",
+        "card-light": "#FFFFFF",
+        "card-dark": "#242629",
+        "border-light": "#e5e7eb",
+        "border-dark": "#3a3f44",
+        "accent-green": "#7ED3B2",
+        "accent-coral": "#F9A19A",
+        "accent-yellow": "#FDEEBE"
+      },
+      fontFamily: { display: ["Lexend", "sans-serif"] },
+      borderRadius: {
+        "DEFAULT": "1rem",
+        "lg": "1.5rem",
+        "xl": "2rem",
+        "full": "9999px"
+      },
+    },
+  },
+}
+</script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+
+<!-- 🌈 FONDOS -->
+<div class="absolute top-0 right-0 -z-10 h-96 w-96 rounded-full bg-accent-coral/20 blur-3xl dark:bg-accent-coral/10"></div>
+<div class="absolute bottom-0 left-0 -z-10 h-96 w-96 rounded-full bg-accent-green/20 blur-3xl dark:bg-accent-green/10"></div>
+
+<div class="flex min-h-screen">
+
+  <!-- 🧭 SIDEBAR -->
+  <aside class="sticky top-0 flex h-screen w-64 flex-col justify-between bg-card-light/50 p-4 backdrop-blur-sm dark:bg-card-dark/50">
+    <div class="flex flex-col gap-8">
+      <div class="flex items-center gap-3 px-3">
+        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style="background-image: url('../IMG/LOGIN.png');"></div>
+        <div class="flex flex-col">
+          <h1 class="text-lg font-bold">PAL</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Panel Terapeuta</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-2">
+        <a class="flex items-center gap-3 rounded-full bg-primary/20 px-3 py-2 text-primary dark:bg-primary/30" href="#">
+          <span class="material-symbols-outlined">dashboard</span>
+          <p class="text-sm font-medium">Dashboard</p>
+        </a>
+        <a class="flex items-center gap-3 rounded-full px-3 py-2 text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700" href="GestionUsuarios.html">
+          <span class="material-symbols-outlined">group</span>
+          <p class="text-sm font-medium">Gestión de Usuarios</p>
+        </a>
+        <a class="flex items-center gap-3 rounded-full px-3 py-2 text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700" href="GestionActividades.html">
+          <span class="material-symbols-outlined">extension</span>
+          <p class="text-sm font-medium">Gestión de Actividades</p>
+        </a>
+        <a class="flex items-center gap-3 rounded-full px-3 py-2 text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700" href="Reportes.html">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <p class="text-sm font-medium">Reportes</p>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <div class="rounded-lg border border-border-light bg-card-light p-4 dark:border-border-dark dark:bg-card-dark">
+        <div class="flex items-center gap-3">
+          <img src="../IMG/admin.png" alt="Avatar del terapeuta" class="h-10 w-10 rounded-full"/>
+          <div class="flex flex-col">
+            <p class="text-sm font-semibold">Ana López</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Terapeuta</p>
+          </div>
+        </div>
+      </div>
+      <a href="login.html" class="flex items-center gap-3 rounded-full px-3 py-2 text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700">
+        <span class="material-symbols-outlined">logout</span>
+        <p class="text-sm font-medium">Cerrar Sesión</p>
+      </a>
+    </div>
+  </aside>
+
+  <!-- 💻 CONTENIDO PRINCIPAL -->
+  <main class="flex-1 p-8">
+    <div class="mx-auto max-w-7xl flex flex-col gap-10">
+
+      <!-- ENCABEZADO -->
+      <header class="flex items-center justify-between">
+        <div>
+          <h1 class="text-4xl font-black">Panel del Terapeuta</h1>
+          <p class="text-gray-500 dark:text-gray-400">Supervisa el progreso y las actividades.</p>
+        </div>
+        <div class="flex gap-3">
+          <button class="p-2 rounded-full bg-gray-100 hover:bg-gray-200">
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+          <button class="p-2 rounded-full bg-gray-100 hover:bg-gray-200">
+            <span class="material-symbols-outlined">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="resumenPanel">
+        <!-- Se rellena dinámicamente -->
+      </section>
+
+      <!-- GESTIÓN DE USUARIOS -->
+      <section class="flex flex-col gap-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-2xl font-bold">Gestión de Usuarios</h2>
+          <input id="buscarUsuario" type="text" placeholder="Buscar usuario..." class="rounded-full border border-gray-300 px-4 py-2 text-sm focus:ring-primary focus:border-primary"/>
+        </div>
+
+        <div class="overflow-hidden rounded-lg border border-border-light bg-card-light dark:bg-card-dark shadow-sm">
+          <table class="min-w-full divide-y divide-border-light dark:divide-border-dark">
+            <thead class="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium uppercase">Nombre</th>
+                <th class="px-6 py-3 text-left text-xs font-medium uppercase">Progreso</th>
+                <th class="px-6 py-3 text-left text-xs font-medium uppercase">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tablaUsuarios" class="divide-y divide-border-light dark:divide-border-dark"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NOTIFICACIONES -->
+      <section id="notificaciones" class="bg-accent-yellow/20 border-l-4 border-accent-yellow p-4 rounded-lg"></section>
+    </div>
+  </main>
+</div>
+
+<script>
+// 🧠 Datos simulados
+const usuarios = [
+  { nombre: "Lucía Pérez", progreso: 60, estado: "Activo" },
+  { nombre: "Diego Hernández", progreso: 40, estado: "En progreso" },
+  { nombre: "Mateo Rodríguez", progreso: 75, estado: "Activo" },
+  { nombre: "Sofía López", progreso: 20, estado: "Inactivo" }
+];
+
+const resumen = [
+  { titulo: "Usuarios activos", valor: () => usuarios.filter(u=>u.estado==="Activo").length },
+  { titulo: "Promedio de progreso", valor: () => Math.round(usuarios.reduce((a,b)=>a+b.progreso,0)/usuarios.length)+"%" },
+  { titulo: "Usuarios en progreso", valor: () => usuarios.filter(u=>u.estado==="En progreso").length },
+  { titulo: "Inactivos", valor: () => usuarios.filter(u=>u.estado==="Inactivo").length }
+];
+
+const notificaciones = [
+  "Mateo completó la actividad 'Escucha y Elije'.",
+  "Lucía alcanzó un 80% en comprensión lectora.",
+  "Nuevo usuario agregado: Sofía López."
+];
+
+// 🧩 Función para renderizar usuarios
+function cargarUsuarios(filtro="") {
+  const tbody = document.getElementById("tablaUsuarios");
+  tbody.innerHTML = "";
+  usuarios
+    .filter(u => u.nombre.toLowerCase().includes(filtro.toLowerCase()))
+    .forEach(u => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="px-6 py-4">${u.nombre}</td>
+        <td class="px-6 py-4">${u.progreso}%</td>
+        <td class="px-6 py-4 ${u.estado==="Activo"?"text-green-600":u.estado==="En progreso"?"text-yellow-600":"text-red-600"}">${u.estado}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+}
+
+// 🧩 Renderizar resumen
+function cargarResumen() {
+  const cont = document.getElementById("resumenPanel");
+  cont.innerHTML = "";
+  resumen.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "bg-card-light dark:bg-card-dark p-4 rounded-lg shadow text-center";
+    div.innerHTML = `
+      <h3 class="text-sm text-gray-500">${item.titulo}</h3>
+      <p class="text-3xl font-bold text-primary mt-2">${typeof item.valor==="function"?item.valor():item.valor}</p>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+// 🧩 Renderizar notificaciones
+function cargarNotificaciones() {
+  const box = document.getElementById("notificaciones");
+  box.innerHTML = notificaciones.map(n => `<p>📢 ${n}</p>`).join("");
+}
+
+// 🔍 Buscador
+document.getElementById("buscarUsuario").addEventListener("keyup", e => cargarUsuarios(e.target.value));
+
+// 🔄 Inicializar todo
+cargarUsuarios();
+cargarResumen();
+cargarNotificaciones();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Memorama de Palabras e Imágenes</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Lexend',sans-serif;background:#FFF8F0;text-align:center;padding:20px;color:#333;}
+h1{color:#7A5CFA;}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:500px;margin:auto;}
+.card{background:#FCE7D9;border-radius:10px;padding:20px;font-size:1.5em;cursor:pointer;transition:transform .3s;}
+.card:hover{transform:scale(1.05);}
+.matched{background:#B5EAD7;color:#333;}
+button{background:#7A5CFA;color:#fff;padding:10px 20px;border:none;border-radius:10px;margin-top:15px;cursor:pointer;}
+</style>
+</head>
+<body>
+<h1>🃏 Memorama de Palabras e Imágenes</h1>
+<div class="grid" id="grid"></div>
+<p id="resultado"></p>
+<script>
+const pares=[{p:"PERA",i:"🍐"},{p:"TREN",i:"🚂"},{p:"NUBE",i:"☁️"},{p:"PEZ",i:"🐟"},{p:"PAN",i:"🍞"}];
+let cards=[],seleccionadas=[];
+pares.forEach(x=>{cards.push({t:x.p,id:x.p});cards.push({t:x.i,id:x.p});});
+cards.sort(()=>Math.random()-0.5);
+const grid=document.getElementById('grid');
+cards.forEach((c,i)=>{
+  const div=document.createElement('div');
+  div.className='card';
+  div.textContent='❓';
+  div.onclick=()=>voltear(i,div);
+  grid.appendChild(div);
+});
+function voltear(i,div){
+  if(div.classList.contains('matched')||seleccionadas.length===2)return;
+  div.textContent=cards[i].t;
+  seleccionadas.push({div,id:cards[i].id});
+  if(seleccionadas.length===2){
+    setTimeout(()=>{
+      if(seleccionadas[0].id===seleccionadas[1].id){
+        seleccionadas.forEach(x=>x.div.classList.add('matched'));
+      }else{
+        seleccionadas.forEach(x=>x.div.textContent='❓');
+      }
+      seleccionadas=[];
+      if(document.querySelectorAll('.matched').length===cards.length)
+        document.getElementById('resultado').textContent='🎉 ¡Completaste el memorama!';
+    },700);
+  }
+}
+</script>
+</body>
+</html>
+

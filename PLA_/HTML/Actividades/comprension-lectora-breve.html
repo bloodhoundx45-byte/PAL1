@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprensión Lectora Breve</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      background: #FFF8F0;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #7A5CFA;
+    }
+    .text-box {
+      background: #FCE7D9;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 800px;
+      margin: 20px auto;
+      text-align: justify;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .question {
+      margin: 20px auto;
+      text-align: left;
+      max-width: 700px;
+      background: #FFF;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    button {
+      background-color: #7A5CFA;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 1em;
+    }
+    button:hover {
+      background-color: #6545E5;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #444;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📖 Comprensión Lectora Breve</h1>
+
+  <div class="text-box">
+    <p>
+      Lucía fue al parque con su perro Toby. Jugaron a lanzar la pelota y corrieron por el pasto. Luego se sentaron bajo un árbol y comieron galletas.
+    </p>
+  </div>
+
+  <div class="question">
+    <p><b>1.</b> ¿Cómo se llama el perro de Lucía?</p>
+    <label><input type="radio" name="q1" value="a"> Bruno</label><br>
+    <label><input type="radio" name="q1" value="b"> Toby</label><br>
+    <label><input type="radio" name="q1" value="c"> Max</label>
+  </div>
+
+  <div class="question">
+    <p><b>2.</b> ¿Qué hicieron en el parque?</p>
+    <label><input type="radio" name="q2" value="a"> Pasearon por la ciudad</label><br>
+    <label><input type="radio" name="q2" value="b"> Jugaron a lanzar la pelota</label><br>
+    <label><input type="radio" name="q2" value="c"> Compraron helado</label>
+  </div>
+
+  <button onclick="evaluar()">Calificar</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function evaluar() {
+      let puntos = 0;
+
+      if (document.querySelector('input[name="q1"]:checked')?.value === "b") puntos++;
+      if (document.querySelector('input[name="q2"]:checked')?.value === "b") puntos++;
+
+      const total = 2;
+      const nota = Math.round((puntos / total) * 10);
+
+      let mensaje =
+        nota === 10
+          ? "¡Excelente comprensión! 🌟"
+          : nota >= 7
+          ? "¡Muy bien! 💪"
+          : "Sigue practicando 📖";
+
+      document.getElementById("resultado").innerHTML = `
+        ✅ Aciertos: ${puntos}/${total} | 📊 Calificación: ${nota}/10<br>${mensaje}
+      `;
+    }
+  </script>
+</body>
+</html>

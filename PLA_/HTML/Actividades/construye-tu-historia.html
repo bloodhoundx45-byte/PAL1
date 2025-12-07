@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construye tu Historia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      background-color: #FFF8F0;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    h1 { color: #7A5CFA; margin-bottom: 10px; }
+    .exercise-container {
+      background-color: #FCE7D9;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 950px;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    h3 { color: #7A5CFA; }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .option-card {
+      background-color: #FFF;
+      border: 3px solid #B19CD9;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+    }
+    .option-card:hover {
+      border-color: #7A5CFA;
+      background-color: #F4E8FF;
+    }
+    .selected {
+      border-color: #7A5CFA;
+      background-color: #E8EAF6;
+      box-shadow: 0 0 8px #C3B1E1;
+    }
+    button {
+      background-color: #7A5CFA;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 20px;
+    }
+    button:hover { background-color: #6545E5; }
+    .result {
+      margin-top: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    .feedback {
+      margin-top: 15px;
+      font-size: 1.1em;
+      color: #444;
+      background-color: #E8F9E9;
+      border-radius: 10px;
+      padding: 10px;
+      display: inline-block;
+    }
+    .star {
+      position: absolute;
+      font-size: 2em;
+      color: #FFD700;
+      opacity: 0;
+      animation: starFly 1.5s ease-out forwards;
+    }
+    @keyframes starFly {
+      0% { transform: scale(0.5) translateY(0); opacity: 1; }
+      100% { transform: scale(1.2) translateY(-150px); opacity: 0; }
+    }
+    .story-preview {
+      background-color: #FFF;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 15px;
+      font-style: italic;
+      border-left: 6px solid #7A5CFA;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📖 Construye tu Historia</h1>
+  <p>Selecciona el inicio, desarrollo y final correctos para formar una historia completa.</p>
+
+  <div class="exercise-container" id="exercise-container"></div>
+  <button onclick="evaluar()">Calificar</button>
+  <div class="result" id="result"></div>
+  <div class="feedback" id="feedback"></div>
+
+  <audio id="success-sound"
+    src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_307295b05e.mp3?filename=success-1-6297.mp3"></audio>
+
+  <script>
+    const ejercicios = [
+      {
+        titulo: "El globo rojo",
+        inicio: [
+          "Martina encontró un globo rojo en el parque.",
+          "Martina compró dulces en la tienda.",
+          "Martina vio un perrito en la calle."
+        ],
+        desarrollo: [
+          "El globo se escapó y voló por el cielo.",
+          "Martina lo amarró en su mochila.",
+          "Martina se sentó a comer una manzana."
+        ],
+        final: [
+          "Un niño pequeño lo atrapó y se lo devolvió con una sonrisa.",
+          "El globo cayó al río y se perdió.",
+          "Martina lo guardó junto a otros globos."
+        ],
+        correcta: [0, 0, 0]
+      },
+      {
+        titulo: "El dibujo de Leo",
+        inicio: [
+          "Leo amaba dibujar con sus lápices de colores.",
+          "Leo perdió sus lápices en la escuela.",
+          "Leo fue al parque con su hermana."
+        ],
+        desarrollo: [
+          "Decidió participar en el concurso de arte.",
+          "Dibujó una casa y un árbol para su maestra.",
+          "Le pidió ayuda a su papá para inspirarse."
+        ],
+        final: [
+          "Ganó el primer lugar y todos aplaudieron su dibujo.",
+          "Su dibujo se mojó con la lluvia.",
+          "Su dibujo fue colgado en la pared de su casa."
+        ],
+        correcta: [0, 0, 0]
+      }
+    ];
+
+    const contenedor = document.getElementById("exercise-container");
+    let respuestasUsuario = [];
+
+    ejercicios.forEach((ej, index) => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <h3>${index + 1}. ${ej.titulo}</h3>
+        <p><b>Selecciona el inicio:</b></p>
+        <div class="options" id="inicio${index}">
+          ${ej.inicio
+            .map((frase, i) => `<div class="option-card" onclick="seleccionar(${index}, 0, ${i}, this)">${frase}</div>`)
+            .join("")}
+        </div>
+        <p><b>Selecciona el desarrollo:</b></p>
+        <div class="options" id="desarrollo${index}">
+          ${ej.desarrollo
+            .map((frase, i) => `<div class="option-card" onclick="seleccionar(${index}, 1, ${i}, this)">${frase}</div>`)
+            .join("")}
+        </div>
+        <p><b>Selecciona el final:</b></p>
+        <div class="options" id="final${index}">
+          ${ej.final
+            .map((frase, i) => `<div class="option-card" onclick="seleccionar(${index}, 2, ${i}, this)">${frase}</div>`)
+            .join("")}
+        </div>
+        <button onclick="previsualizar(${index})">👀 Ver historia</button>
+        <div class="story-preview" id="preview${index}"></div>
+      `;
+      contenedor.appendChild(div);
+      respuestasUsuario[index] = [null, null, null];
+    });
+
+    function seleccionar(historiaIndex, parte, opcionIndex, elemento) {
+      const idParte = ["inicio", "desarrollo", "final"][parte];
+      const contenedorParte = document.getElementById(`${idParte}${historiaIndex}`);
+      [...contenedorParte.children].forEach((o) => o.classList.remove("selected"));
+      elemento.classList.add("selected");
+      respuestasUsuario[historiaIndex][parte] = opcionIndex;
+    }
+
+    function previsualizar(index) {
+      const ej = ejercicios[index];
+      const respuesta = respuestasUsuario[index];
+      const texto = respuesta
+        .map((r, i) => {
+          if (r === null) return "";
+          const partes = [ej.inicio, ej.desarrollo, ej.final];
+          return partes[i][r];
+        })
+        .join(" ");
+      document.getElementById(`preview${index}`).innerHTML = texto
+        ? texto
+        : "Selecciona todas las partes para ver tu historia.";
+      if (texto) leerHistoria(texto);
+    }
+
+    function leerHistoria(texto) {
+      const speech = new SpeechSynthesisUtterance(texto);
+      speech.lang = "es-ES";
+      speech.rate = 1;
+      speech.pitch = 1;
+      speechSynthesis.speak(speech);
+    }
+
+    function evaluar() {
+      let aciertos = 0;
+      ejercicios.forEach((ej, i) => {
+        const r = respuestasUsuario[i];
+        if (JSON.stringify(r) === JSON.stringify(ej.correcta)) {
+          aciertos++;
+          lanzarEstrellas();
+        }
+      });
+      const total = ejercicios.length;
+      const calificacion = Math.round((aciertos / total) * 10);
+      document.getElementById("result").innerHTML = `✅ Historias completas: ${aciertos}/${total}<br>📊 Calificación: ${calificacion}/10`;
+      let mensaje =
+        calificacion === 10
+          ? "¡Excelente! 🌟 Tus historias están perfectas."
+          : calificacion >= 7
+          ? "¡Muy bien! 💪"
+          : "¡Sigue practicando, lo estás haciendo genial! 💫";
+      document.getElementById("feedback").innerHTML = mensaje;
+      if (calificacion >= 8) document.getElementById("success-sound").play();
+    }
+
+    function lanzarEstrellas() {
+      for (let i = 0; i < 3; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.innerHTML = "⭐";
+        document.body.appendChild(star);
+        star.style.left = `${Math.random() * window.innerWidth}px`;
+        star.style.top = `${window.innerHeight - 100}px`;
+        setTimeout(() => star.remove(), 1500);
+      }
+    }
+  </script>
+</body>
+</html>

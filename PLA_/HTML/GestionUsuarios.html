@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PAL - Gestión de Usuarios</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#4A90E2",
+        "background-light": "#F8F9FA",
+        "background-dark": "#1a1c1e",
+        "text-light": "#333333",
+        "text-dark": "#e3e3e3",
+        "card-light": "#FFFFFF",
+        "card-dark": "#242629",
+        "border-light": "#e5e7eb",
+        "border-dark": "#3a3f44",
+        "accent-green": "#7ED3B2",
+        "accent-coral": "#F9A19A",
+        "accent-yellow": "#FDEEBE"
+      },
+      fontFamily: {
+        "display": ["Lexend", "sans-serif"]
+      },
+      borderRadius: {
+        "DEFAULT": "1rem",
+        "lg": "1.5rem",
+        "xl": "2rem",
+        "full": "9999px"
+      },
+    },
+  },
+}
+</script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+
+<!-- 🎨 Fondos decorativos -->
+<div class="absolute top-0 right-0 -z-10 h-96 w-96 rounded-full bg-accent-yellow/30 blur-3xl dark:bg-accent-yellow/10"></div>
+<div class="absolute bottom-0 left-0 -z-10 h-96 w-96 rounded-full bg-accent-green/30 blur-3xl dark:bg-accent-green/10"></div>
+
+<div class="flex min-h-screen">
+
+  <!-- 🧭 Barra lateral -->
+  <aside class="sticky top-0 flex h-screen w-64 flex-col justify-between bg-card-light/60 p-4 backdrop-blur-sm dark:bg-card-dark/50">
+    <div class="flex flex-col gap-8">
+      <div class="flex items-center gap-3 px-3">
+        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style="background-image: url('../IMG/LOGIN.png');"></div>
+        <div class="flex flex-col">
+          <h1 class="text-lg font-bold">PAL</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Panel Terapeuta</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-2">
+        <a class="flex items-center gap-3 rounded-full px-3 py-2 text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700" href="menu_admin.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <p class="text-sm font-medium">Dashboard</p>
+        </a>
+        <a class="flex items-center gap-3 rounded-full bg-primary/20 px-3 py-2 text-primary dark:bg-primary/30" href="#">
+          <span class="material-symbols-outlined">group</span>
+          <p class="text-sm font-medium">Gestión de Usuarios</p>
+        </a>
+        <a class="flex items-center gap-3 rounded-full px-3 py-2 text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700" href="GestionActividades.html">
+          <span class="material-symbols-outlined">extension</span>
+          <p class="text-sm font-medium">Gestión de Actividades</p>
+        </a>
+        <a class="flex items-center gap-3 rounded-full px-3 py-2 text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700" href="Reportes.html">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <p class="text-sm font-medium">Reportes</p>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <div class="rounded-lg border border-border-light bg-card-light p-4 dark:border-border-dark dark:bg-card-dark">
+        <div class="flex items-center gap-3">
+          <div class="flex flex-col">
+            <p class="text-xs text-gray-500 dark:text-gray-400">Terapeuta</p>
+          </div>
+        </div>
+      </div>
+      <a class="flex items-center gap-3 rounded-full px-3 py-2 text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700" href="login.html">
+        <span class="material-symbols-outlined">logout</span>
+        <p class="text-sm font-medium">Cerrar Sesión</p>
+      </a>
+    </div>
+  </aside>
+
+  <!-- 💻 Contenido principal -->
+  <main class="flex-1 p-8">
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div class="flex flex-col gap-1">
+        <h1 class="text-4xl font-black tracking-tighter">Gestión de Usuarios</h1>
+        <p class="text-base text-gray-500 dark:text-gray-400">Administra y monitorea los avances de tus pacientes.</p>
+      </div>
+      <button onclick="abrirModal()" class="flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-white font-bold hover:bg-primary/90 shadow-md transition">
+        <span class="material-symbols-outlined">add</span> Nuevo Usuario
+      </button>
+    </header>
+
+    <!-- 🔍 Buscador -->
+    <div class="mb-6 flex justify-between items-center">
+      <input id="buscarUsuario" type="text" placeholder="Buscar por nombre o tutor..." class="border-2 rounded-full px-5 py-2 w-80 focus:ring-2 focus:ring-primary outline-none"/>
+    </div>
+
+    <!-- 🧾 Tabla dinámica -->
+    <div class="overflow-hidden rounded-lg border border-border-light bg-card-light shadow-sm dark:border-border-dark dark:bg-card-dark">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-border-light dark:divide-border-dark">
+          <thead class="bg-gray-50 dark:bg-gray-800/50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Nombre</th>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Tutor</th>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Progreso</th>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Estado</th>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaUsuarios" class="divide-y divide-border-light dark:divide-border-dark"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- 🪄 Modal para agregar usuario -->
+<div id="modalUsuario" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center">
+  <div class="bg-white dark:bg-card-dark rounded-lg p-8 w-full max-w-md shadow-lg">
+    <h2 class="text-2xl font-bold mb-4">Agregar Nuevo Usuario</h2>
+    <form id="formUsuario" class="flex flex-col gap-4">
+      <input id="nombreUsuario" type="text" placeholder="Nombre del niño" class="form-input rounded-full border-2 p-3" required/>
+      <input id="nombreTutor" type="text" placeholder="Nombre del tutor" class="form-input rounded-full border-2 p-3" required/>
+      <select id="estadoUsuario" class="form-select rounded-full border-2 p-3">
+        <option>Activo</option>
+        <option>En progreso</option>
+        <option>Inactivo</option>
+      </select>
+      <button type="submit" class="rounded-full bg-primary text-white font-bold py-3 hover:bg-primary/90">Guardar</button>
+      <button type="button" onclick="cerrarModal()" class="text-gray-500 hover:underline">Cancelar</button>
+    </form>
+  </div>
+</div>
+
+<!-- 📂 Scripts -->
+<script src="../JS/data.js"></script>
+<script>
+const tabla = document.getElementById("tablaUsuarios");
+const inputBuscar = document.getElementById("buscarUsuario");
+
+// Renderizar usuarios dinámicamente
+function renderUsuarios(lista) {
+  tabla.innerHTML = "";
+  lista.forEach(u => {
+    const progreso = PAL_DATA.progresoUsuario(u.id);
+    const colorBarra = progreso >= 70 ? "bg-accent-green" : progreso >= 40 ? "bg-accent-yellow" : "bg-accent-coral";
+    tabla.innerHTML += `
+      <tr>
+        <td class="px-6 py-4 font-medium">${u.nombre}</td>
+        <td class="px-6 py-4">${u.tutor || "—"}</td>
+        <td class="px-6 py-4">
+          <div class="flex items-center gap-2">
+            <div class="h-2 w-full rounded-full bg-gray-200 dark:bg-gray-700">
+              <div class="h-2 rounded-full ${colorBarra}" style="width: ${progreso}%;"></div>
+            </div>
+            <span class="text-sm font-medium">${progreso}%</span>
+          </div>
+        </td>
+        <td class="px-6 py-4 ${u.estado === 'Activo' ? 'text-green-600' : u.estado === 'En progreso' ? 'text-yellow-600' : 'text-gray-500'}">${u.estado}</td>
+        <td class="px-6 py-4 text-right">
+          <button class="rounded-full p-2 hover:bg-gray-200 dark:hover:bg-gray-700">
+            <span class="material-symbols-outlined text-xl">more_vert</span>
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+// Inicializar con todos los usuarios
+renderUsuarios(PAL_DATA.usuarios);
+
+// Filtrar usuarios
+inputBuscar.addEventListener("input", e => {
+  const filtro = e.target.value.toLowerCase();
+  const filtrados = PAL_DATA.usuarios.filter(u =>
+    u.nombre.toLowerCase().includes(filtro) ||
+    (u.tutor && u.tutor.toLowerCase().includes(filtro))
+  );
+  renderUsuarios(filtrados);
+});
+
+// Modal agregar usuario
+function abrirModal() { document.getElementById("modalUsuario").classList.remove("hidden"); }
+function cerrarModal() { document.getElementById("modalUsuario").classList.add("hidden"); }
+
+// Agregar nuevo usuario
+document.getElementById("formUsuario").addEventListener("submit", e => {
+  e.preventDefault();
+  const nuevo = {
+    id: PAL_DATA.usuarios.length + 1,
+    nombre: document.getElementById("nombreUsuario").value,
+    tutor: document.getElementById("nombreTutor").value,
+    progreso: 0,
+    estado: document.getElementById("estadoUsuario").value
+  };
+  PAL_DATA.usuarios.push(nuevo);
+  renderUsuarios(PAL_DATA.usuarios);
+  cerrarModal();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ordenamiento Narrativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Lexend', sans-serif;
+  background: #FFF8F0;
+  color: #333;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #7A5CFA; }
+.container {
+  background: #FCE7D9;
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 850px;
+  margin: auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.story-part {
+  padding: 10px;
+  margin: 10px;
+  background: white;
+  border: 3px solid #B19CD9;
+  border-radius: 10px;
+  cursor: grab;
+  transition: transform 0.2s;
+}
+.story-part:hover { transform: scale(1.03); }
+.dropzone {
+  min-height: 80px;
+  padding: 10px;
+  margin: 10px;
+  border: 2px dashed #7A5CFA;
+  border-radius: 10px;
+  background-color: #FFF;
+}
+.dropzone p {
+  color: #7A5CFA;
+  font-weight: bold;
+}
+button {
+  background-color: #7A5CFA;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:hover { background-color: #6545E5; }
+.correct { border-color: #66BB6A !important; background-color: #E8F5E9 !important; }
+.incorrect { border-color: #EF5350 !important; background-color: #FFEBEE !important; }
+</style>
+</head>
+
+<body>
+<h1>🔀 Ordena la Historia</h1>
+<div class="container">
+  <p>Arrastra cada parte a la posición correcta (Inicio, Desarrollo y Final).</p>
+
+  <div id="parts">
+    <div class="story-part" draggable="true" data-order="1">Un día, un conejo vio venir a un zorro hambriento.</div>
+    <div class="story-part" draggable="true" data-order="2">El conejo se escondió en su madriguera.</div>
+    <div class="story-part" draggable="true" data-order="3">El zorro no pudo encontrarlo y se fue.</div>
+  </div>
+
+  <div id="dropzones">
+    <div class="dropzone" data-position="1"><p>Inicio</p></div>
+    <div class="dropzone" data-position="2"><p>Desarrollo</p></div>
+    <div class="dropzone" data-position="3"><p>Final</p></div>
+  </div>
+
+  <button onclick="evaluar()">Calificar</button>
+  <p id="resultado"></p>
+</div>
+
+<script>
+const partes = document.querySelectorAll('.story-part');
+const zonas = document.querySelectorAll('.dropzone');
+let arrastrado = null;
+
+// --- Eventos de arrastre ---
+partes.forEach(p => {
+  p.addEventListener('dragstart', () => {
+    arrastrado = p;
+    p.style.opacity = '0.5';
+  });
+  p.addEventListener('dragend', () => {
+    arrastrado = null;
+    p.style.opacity = '1';
+  });
+});
+
+zonas.forEach(z => {
+  z.addEventListener('dragover', e => e.preventDefault());
+  z.addEventListener('drop', () => {
+    if (arrastrado) {
+      // Solo permitir un elemento por zona
+      const existente = z.querySelector('.story-part');
+      if (existente) z.removeChild(existente);
+
+      // Clonar el bloque para mantener los originales visibles
+      const clon = arrastrado.cloneNode(true);
+      clon.draggable = false;
+      clon.style.cursor = 'default';
+      z.appendChild(clon);
+    }
+  });
+});
+
+// --- Evaluación ---
+function evaluar() {
+  let bien = 0;
+  zonas.forEach(z => {
+    const bloque = z.querySelector('.story-part');
+    if (bloque) {
+      const correcto = bloque.dataset.order === z.dataset.position;
+      if (correcto) {
+        bien++;
+        bloque.classList.add('correct');
+      } else {
+        bloque.classList.add('incorrect');
+      }
+    }
+  });
+  const n = Math.round((bien / zonas.length) * 10);
+  const mensaje = n === 10 ? "¡Excelente! 🌟 Ordenaste la historia correctamente."
+                  : n >= 7 ? "¡Muy bien! 💪 Casi perfecta."
+                  : "Sigue practicando 💫";
+  document.getElementById('resultado').innerHTML = `✅ Correctas: ${bien}/${zonas.length} | Calificación: ${n}/10<br>${mensaje}`;
+}
+</script>
+</body>
+</html>
+

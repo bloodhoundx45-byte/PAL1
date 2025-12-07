@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Encuentra las Palabras Escondidas</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Lexend', sans-serif;
+    background-color: #FFF8F0;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 { color: #7A5CFA; }
+  .game-area {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+  }
+  .container {
+    background-color: #FCE7D9;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 700px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .word-list {
+    background-color: #E8EAF6;
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 250px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .word-list h3 { color: #7A5CFA; text-align: center; }
+  .word-item { font-size: 1.2em; margin: 8px 0; }
+  .found-word { text-decoration: line-through; color: #66BB6A; font-weight: bold; }
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    justify-content: center;
+    margin: 20px auto;
+    max-width: 400px;
+  }
+  .cell {
+    background-color: #FFF;
+    border: 2px solid #B19CD9;
+    border-radius: 6px;
+    font-size: 1.2em;
+    padding: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .cell:hover { background-color: #F4E8FF; }
+  .selected { background-color: #E8EAF6; border-color: #7A5CFA; }
+  .found { background-color: #B5EAD7; border-color: #66BB6A; }
+  button {
+    background-color: #7A5CFA;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 15px;
+  }
+  button:hover { background-color: #6545E5; }
+  #resultado { margin-top: 15px; font-size: 1.2em; }
+  .star {
+    position: absolute;
+    font-size: 2em;
+    color: #FFD700;
+    opacity: 0;
+    animation: starFly 1.5s ease-out forwards;
+  }
+  @keyframes starFly {
+    0% { transform: scale(0.5) translateY(0); opacity: 1; }
+    100% { transform: scale(1.2) translateY(-150px); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+<h1>🔍 Encuentra las Palabras Escondidas</h1>
+<p>Selecciona las letras para formar las palabras ocultas. ¡Encuentra todas las palabras!</p>
+
+<div class="game-area">
+  <div class="container">
+    <div id="grid"></div>
+    <button onclick="verificar()">Comprobar</button>
+    <p id="resultado"></p>
+  </div>
+
+  <div class="word-list">
+    <h3>Palabras a encontrar:</h3>
+    <div id="lista-palabras"></div>
+  </div>
+</div>
+
+<audio id="success-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_307295b05e.mp3?filename=success-1-6297.mp3"></audio>
+
+<script>
+const palabras = ["GATO", "FLOR", "CASA", "LUNA", "MESA"];
+const tam = 10;
+let grid = Array.from({ length: tam }, () => Array(tam).fill(""));
+let encontradas = [];
+let seleccion = "";
+let gridContainer = document.getElementById("grid");
+let resultado = document.getElementById("resultado");
+let lista = document.getElementById("lista-palabras");
+
+function colocarPalabras() {
+  palabras.forEach(pal => {
+    let colocado = false;
+    while (!colocado) {
+      const dir = Math.random() < 0.5 ? "H" : "V";
+      const fila = Math.floor(Math.random() * tam);
+      const col = Math.floor(Math.random() * tam);
+      if (dir === "H" && col + pal.length <= tam) {
+        if (grid[fila].slice(col, col + pal.length).every(c => c === "")) {
+          for (let i = 0; i < pal.length; i++) grid[fila][col + i] = pal[i];
+          colocado = true;
+        }
+      } else if (dir === "V" && fila + pal.length <= tam) {
+        let puede = true;
+        for (let i = 0; i < pal.length; i++) if (grid[fila + i][col] !== "") puede = false;
+        if (puede) {
+          for (let i = 0; i < pal.length; i++) grid[fila + i][col] = pal[i];
+          colocado = true;
+        }
+      }
+    }
+  });
+}
+
+function rellenarGrid() {
+  const abecedario = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for (let i = 0; i < tam; i++) {
+    for (let j = 0; j < tam; j++) {
+      if (grid[i][j] === "") grid[i][j] = abecedario[Math.floor(Math.random() * abecedario.length)];
+    }
+  }
+}
+
+function dibujarGrid() {
+  gridContainer.innerHTML = "";
+  grid.forEach(fila => {
+    fila.forEach(letra => {
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
+      cell.textContent = letra;
+      cell.addEventListener("click", () => seleccionarLetra(cell, letra));
+      gridContainer.appendChild(cell);
+    });
+  });
+}
+
+function generarJuego() {
+  lista.innerHTML = "";
+  grid = Array.from({ length: tam }, () => Array(tam).fill(""));
+  encontradas = [];
+  seleccion = "";
+  resultado.innerHTML = "";
+
+  palabras.forEach(p => {
+    const item = document.createElement("div");
+    item.textContent = p;
+    item.classList.add("word-item");
+    item.id = "word-" + p;
+    lista.appendChild(item);
+  });
+
+  colocarPalabras();
+  rellenarGrid();
+  dibujarGrid();
+}
+
+function seleccionarLetra(cell, letra) {
+  if (cell.classList.contains("found")) return;
+  cell.classList.toggle("selected");
+  if (cell.classList.contains("selected")) {
+    seleccion += letra;
+  } else {
+    seleccion = seleccion.replace(letra, "");
+  }
+}
+
+function verificar() {
+  if (palabras.includes(seleccion)) {
+    if (!encontradas.includes(seleccion)) {
+      encontradas.push(seleccion);
+      document.getElementById("word-" + seleccion).classList.add("found-word");
+      document.querySelectorAll(".selected").forEach(c => c.classList.add("found"));
+      document.getElementById("success-sound").play();
+      lanzarEstrellas();
+      resultado.innerHTML = `✅ ¡Encontraste la palabra <b>${seleccion}</b>!`;
+    }
+  } else {
+    resultado.innerHTML = `❌ No corresponde a ninguna palabra. Intenta de nuevo.`;
+  }
+  document.querySelectorAll(".selected").forEach(c => c.classList.remove("selected"));
+  seleccion = "";
+
+  if (encontradas.length === palabras.length) {
+    resultado.innerHTML = `🎉 ¡Excelente! Has encontrado todas las palabras.`;
+  }
+}
+
+function lanzarEstrellas() {
+  for (let i = 0; i < 3; i++) {
+    const star = document.createElement("div");
+    star.classList.add("star");
+    star.innerHTML = "⭐";
+    document.body.appendChild(star);
+    star.style.left = `${Math.random() * window.innerWidth}px`;
+    star.style.top = `${window.innerHeight - 100}px`;
+    setTimeout(() => star.remove(), 1500);
+  }
+}
+
+generarJuego();
+</script>
+</body>
+</html>
